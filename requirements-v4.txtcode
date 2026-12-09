@@ -1,4 +1,4 @@
-
+.....
 streamlit
 fastapi
 uvicorn[standard]
@@ -12,3 +12,4 @@ gTTS
 python-multipart
 websockets
 websocket-client
+......

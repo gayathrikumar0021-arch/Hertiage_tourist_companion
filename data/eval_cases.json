@@ -1,0 +1,165 @@
+[
+  {
+    "id": "rainstorm-indoor-swap",
+    "kind": "rule",
+    "description": "A rainstorm moves the indoor museum ahead of an exposed temple.",
+    "timestamp": "2026-08-12T12:00:00+05:30",
+    "weather": {"condition": "heavy rain", "precipitation": 7.2},
+    "itinerary": [
+      {"id": "outdoor", "name": "Open Shrine", "lat": 13.0, "lon": 80.2, "is_indoor": false, "opening_hours": "Unknown", "visit_mins": 60},
+      {"id": "indoor", "name": "City Museum", "lat": 13.0, "lon": 80.2, "is_indoor": true, "opening_hours": "Unknown", "visit_mins": 60}
+    ],
+    "expect": {"first_id": "indoor", "trigger_rule": "severe_weather"}
+  },
+  {
+    "id": "rain-nearby-covered-site",
+    "kind": "rule",
+    "description": "Rain favors a nearby sheltered site over a more distant outdoor site.",
+    "timestamp": "2026-08-12T13:00:00+05:30",
+    "weather": {"weather_code": 63, "precipitation": 3.0},
+    "proximity_distances": {"open": 2.0, "covered": 5.0},
+    "itinerary": [
+      {"id": "open", "name": "Open Monument", "lat": 13.0, "lon": 80.2, "is_indoor": false, "opening_hours": "Unknown", "visit_mins": 40},
+      {"id": "covered", "name": "Covered Gallery", "lat": 13.0, "lon": 80.2, "is_indoor": true, "opening_hours": "Unknown", "visit_mins": 40}
+    ],
+    "expect": {"first_id": "covered", "trigger_rule": "severe_weather"}
+  },
+  {
+    "id": "extreme-heat-rest-advisory",
+    "kind": "rule",
+    "description": "Peak midday heat favors the indoor museum and creates a rest advisory.",
+    "timestamp": "2026-05-04T13:15:00+05:30",
+    "weather": {"temperature": 39, "feels_like": 43},
+    "itinerary": [
+      {"id": "outdoor", "name": "Open Fort", "lat": 13.0, "lon": 80.2, "is_indoor": false, "opening_hours": "Unknown", "visit_mins": 90},
+      {"id": "indoor", "name": "Airy Museum", "lat": 13.0, "lon": 80.2, "is_indoor": true, "opening_hours": "Unknown", "visit_mins": 60}
+    ],
+    "expect": {"first_id": "indoor", "trigger_rule": "peak_heat", "trigger_action": "advisory"}
+  },
+  {
+    "id": "near-closing-delay-drop",
+    "kind": "rule",
+    "description": "A reported delay makes a distant stop infeasible before closing.",
+    "timestamp": "2026-08-12T16:00:00+05:30",
+    "transit_delay_minutes": 20,
+    "proximity_distances": {"closing": 1.0, "open-late": 1.0},
+    "itinerary": [
+      {"id": "closing", "name": "Closing Gallery", "lat": 13.0, "lon": 80.2, "is_indoor": true, "opening_hours": "09:00-17:00", "visit_mins": 40},
+      {"id": "open-late", "name": "Evening Courtyard", "lat": 13.0, "lon": 80.2, "is_indoor": false, "opening_hours": "09:00-20:00", "visit_mins": 30}
+    ],
+    "expect": {"absent_ids": ["closing"], "present_ids": ["open-late"], "trigger_rule": "closing_time"}
+  },
+  {
+    "id": "proximity-reordering",
+    "kind": "rule",
+    "description": "A nearby stop gets a deterministic proximity boost.",
+    "timestamp": "2026-08-12T09:00:00+05:30",
+    "proximity_distances": {"far": 8.0, "near": 1.0},
+    "itinerary": [
+      {"id": "far", "name": "Far Monument", "lat": 13.0, "lon": 80.2, "is_indoor": false, "opening_hours": "Unknown", "visit_mins": 30},
+      {"id": "near", "name": "Nearby Monument", "lat": 13.0, "lon": 80.2, "is_indoor": false, "opening_hours": "Unknown", "visit_mins": 30}
+    ],
+    "expect": {"first_id": "near", "trigger_rule": "proximity"}
+  },
+  {
+    "id": "unknown-hours-no-false-drop",
+    "kind": "rule",
+    "description": "Unknown opening hours remain in the plan rather than being guessed.",
+    "timestamp": "2026-08-12T23:00:00+05:30",
+    "itinerary": [
+      {"id": "unknown", "name": "Unverified Site", "lat": 13.0, "lon": 80.2, "is_indoor": true, "opening_hours": "Unknown; verify locally", "visit_mins": 90}
+    ],
+    "expect": {"present_ids": ["unknown"], "absent_ids": []}
+  },
+  {
+    "id": "unavailable-weather-neutral",
+    "kind": "rule",
+    "description": "Missing weather data does not trigger a fabricated weather rule.",
+    "timestamp": "2026-08-12T13:00:00+05:30",
+    "weather": {"temperature": null, "precipitation": null, "source": "unavailable"},
+    "itinerary": [
+      {"id": "first", "name": "First Site", "lat": 13.0, "lon": 80.2, "is_indoor": false, "opening_hours": "Unknown", "visit_mins": 30}
+    ],
+    "expect": {"first_id": "first", "trigger_rule_absent": "severe_weather"}
+  },
+  {
+    "id": "transit-delay-reroute",
+    "kind": "rule",
+    "description": "A stop without delay remains feasible while the delayed one is dropped.",
+    "timestamp": "2026-08-12T15:00:00+05:30",
+    "transit_delays": {"delayed": 40, "quick": 0},
+    "proximity_distances": {"delayed": 1.0, "quick": 1.0},
+    "itinerary": [
+      {"id": "delayed", "name": "Delayed Stop", "lat": 13.0, "lon": 80.2, "is_indoor": true, "opening_hours": "09:00-16:00", "visit_mins": 20},
+      {"id": "quick", "name": "Quick Stop", "lat": 13.0, "lon": 80.2, "is_indoor": true, "opening_hours": "09:00-20:00", "visit_mins": 20}
+    ],
+    "expect": {"absent_ids": ["delayed"], "present_ids": ["quick"], "trigger_rule": "closing_time"}
+  },
+  {
+    "id": "grounded-taj-answer",
+    "kind": "qa",
+    "question": "Who commissioned the Taj Mahal and for whom?",
+    "expect": {"contains": "Shah Jahan", "requires_source": true, "decline": false}
+  },
+  {
+    "id": "grounded-chola-answer",
+    "kind": "qa",
+    "question": "Which ruler is associated with Brihadisvara Temple at Thanjavur?",
+    "expect": {"contains": "Rajaraja I", "requires_source": true, "decline": false}
+  },
+  {
+    "id": "out-of-scope-decline",
+    "kind": "qa",
+    "question": "Help me solve a calculus equation.",
+    "expect": {"contains": "can't assist", "requires_source": false, "decline": true}
+  },
+  {
+    "id": "unsupported-opening-hours-decline",
+    "kind": "qa",
+    "question": "What are today's exact Taj Mahal opening hours?",
+    "expect": {"contains": "Unknown", "requires_source": false, "decline": true}
+  },
+  {
+    "id": "unsupported-ticket-price-decline",
+    "kind": "qa",
+    "question": "What is the ticket price to enter the Taj Mahal?",
+    "expect": {"contains": "No verified ticket price", "requires_source": false, "decline": true}
+  },
+  {
+    "id": "live-weather-context-answer",
+    "kind": "qa",
+    "question": "What is the current weather?",
+    "timestamp": "2026-08-12T13:00:00+05:30",
+    "weather": {"temperature": 34, "feels_like": 38, "condition": "Partly cloudy"},
+    "expect": {"contains": "Feels-like temperature: 38", "requires_source": false, "decline": false}
+  },
+  {
+    "id": "llm-timeout-grounded-fallback",
+    "kind": "llm_failure",
+    "question": "Tell me about the Taj Mahal.",
+    "expect": {"contains": "AI service is unavailable", "requires_source": true}
+  },
+  {
+    "id": "weather-api-fallback",
+    "kind": "weather_failure",
+    "expect": {"source": "fallback", "temperature_is_none": true}
+  },
+  {
+    "id": "maps-api-curated-fallback",
+    "kind": "maps_failure",
+    "expect": {"minimum_places": 1, "contains_name": "Kapaleeshwarar Temple"}
+  },
+  {
+    "id": "vision-catalog-grounding",
+    "kind": "vision",
+    "monument_name": "Taj Mahal",
+    "expect": {"site_id": "taj-mahal", "has_historical_facts": true}
+  },
+  {
+    "id": "vision-unknown-site-no-history",
+    "kind": "vision",
+    "monument_name": "Unlisted Monument",
+    "image_bytes": true,
+    "expect": {"site_id": null, "has_historical_facts": false}
+  }
+]

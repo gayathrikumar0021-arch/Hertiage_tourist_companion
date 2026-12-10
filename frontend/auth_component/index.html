@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Account · Heritage Companion</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #1c2c27;
+        background: #f6f3eb;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 8px; }
+      main {
+        width: min(100%, 620px);
+        margin: 0 auto;
+        padding: clamp(18px, 4vw, 30px);
+        border: 1px solid #d7ddd5;
+        border-radius: 22px;
+        background: #fffefa;
+        box-shadow: 0 3px 14px rgba(28, 44, 39, 0.055);
+      }
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #245640;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        color: #14231c;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(25px, 6vw, 34px);
+        line-height: 1.12;
+      }
+      .intro {
+        margin: 9px 0 20px;
+        color: #46564f;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .form {
+        display: grid;
+        gap: 13px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        color: #1c2c27;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      input {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1px solid #aeb9af;
+        border-radius: 10px;
+        background: #fffefa;
+        color: #1c2c27;
+        font: inherit;
+        font-size: 15px;
+      }
+      input:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #b36a4e;
+        outline-offset: 3px;
+      }
+      button,
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 16px;
+        border: 1px solid #245640;
+        border-radius: 11px;
+        background: #245640;
+        color: #fff;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 750;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button:hover,
+      .button:hover { background: #173d2e; }
+      button:disabled { cursor: wait; opacity: 0.7; }
+      .secondary {
+        border-color: #aeb9af;
+        background: #fffefa;
+        color: #1c2c27;
+      }
+      .secondary:hover { background: #edf3ee; }
+      .actions {
+        display: grid;
+        gap: 9px;
+        margin-top: 3px;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-top: 15px;
+      }
+      .text-button {
+        min-height: 44px;
+        padding: 8px 0;
+        border: 0;
+        background: transparent;
+        color: #245640;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+      }
+      .text-button:hover { background: transparent; color: #173d2e; text-decoration: underline; }
+      .status {
+        display: none;
+        margin: 13px 0 0;
+        padding: 10px 12px;
+        border: 1px solid #b6cbbb;
+        border-radius: 10px;
+        background: #edf3ee;
+        color: #173d2e;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .status.is-error {
+        border-color: #dfb6a8;
+        background: #fbefeb;
+        color: #692f22;
+      }
+      .status.is-warm {
+        border-color: #e6d09e;
+        background: #fff5df;
+        color: #533300;
+      }
+      .account {
+        display: grid;
+        gap: 13px;
+        padding: 15px;
+        border: 1px solid #d7ddd5;
+        border-radius: 13px;
+        background: #f8faf5;
+      }
+      .account p { margin: 0; color: #46564f; line-height: 1.5; overflow-wrap: anywhere; }
+      .account strong { color: #1c2c27; }
+      .footnote {
+        margin: 15px 0 0;
+        color: #46564f;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .setup-notes {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .setup-note {
+        margin: 0;
+        padding: 10px 12px;
+        border: 1px solid #e6d09e;
+        border-radius: 10px;
+        background: #fff5df;
+        color: #533300;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .setup-note code {
+        display: block;
+        margin-top: 6px;
+        overflow-wrap: anywhere;
+      }
+      button.provider-disabled:disabled {
+        cursor: not-allowed;
+        opacity: 0.75;
+      }
+      @media (max-width: 420px) {
+        body { padding: 4px; }
+        main { padding: 18px; border-radius: 16px; }
+        .links { flex-direction: column; align-items: flex-start; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Heritage Companion · Account</p>
+      <div id="content" aria-live="polite">
+        <h1>One moment</h1>
+        <p class="intro">Connecting your account securely…</p>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <p class="footnote">Your account is optional. Browse sites, plan a route, and use the guide as a guest.</p>
+    </main>
+    <script>
+      const content = document.getElementById("content");
+      const statusBox = document.getElementById("status");
+      let args = {};
+      let client = null;
+      let clientConfig = "";
+      let screen = "sign_in";
+      let oauthUrl = "";
+      let recoveryPending = false;
+      let moduleLoaded = false;
+      let moduleError = "";
+      let createSupabaseClient = null;
+      let projectSettings = null;
+
+      function send(value) {
+        parent.postMessage({
+          isStreamlitMessage: true,
+          type: "streamlit:setComponentValue",
+          value,
+          dataType: "json"
+        }, "*");
+      }
+
+      function setHeight(height) {
+        parent.postMessage({
+          isStreamlitMessage: true,
+          type: "streamlit:setFrameHeight",
+          height
+        }, "*");
+      }
+
+      function setStatus(message, kind) {
+        statusBox.textContent = message || "";
+        statusBox.className = "status" + (kind ? " is-" + kind : "");
+        statusBox.style.display = message ? "block" : "none";
+      }
+
+      function projectSetupNotes() {
+        const notes = [];
+        if (screen === "sign_in" && projectSettings && !projectSettings.googleEnabled) {
+          notes.push({
+            id: "google-setup",
+            message: projectSettings.unavailable
+              ? "Google sign-in availability couldn’t be verified. Email and password sign-in remain available. If Google is not configured, enable it in Supabase Auth → Providers and add a Google OAuth client."
+              : "Google sign-in isn’t enabled for this project. To add it, create a Google OAuth web client, then enable Google in Supabase Auth → Providers and enter its client ID and secret. Add this callback URI to the Google client:",
+            detail: `${args.supabase_url.replace(/\/+$/, "")}/auth/v1/callback`
+          });
+        }
+        if ((screen === "sign_in" || screen === "sign_up" || screen === "reset") && projectSettings) {
+          if (projectSettings.redirectAllowed === false) {
+            notes.push({
+              id: "redirect-setup",
+              message: "Add this app’s APP_URL to Supabase Auth → URL Configuration → Redirect URLs so Google sign-in, confirmation, and reset links can return here.",
+              detail: args.redirect_url
+            });
+          } else if (projectSettings.redirectAllowed === null) {
+            notes.push({
+              id: "redirect-setup",
+              message: "The app couldn’t verify the Supabase redirect allowlist. Add APP_URL under Supabase Auth → URL Configuration → Redirect URLs before relying on Google sign-in, confirmation, or reset links.",
+              detail: args.redirect_url
+            });
+          }
+        }
+        return notes.length
+          ? `<div class="setup-notes">${notes.map((note) => (
+            `<p class="setup-note" id="${note.id}">${note.message}<code>${note.detail.replace(/[&<>"']/g, (character) => (
+              { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[character]
+            ))}</code></p>`
+          )).join("")}</div>`
+          : "";
+      }
+
+      function redirectPatternMatches(url, pattern) {
+        const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+        return new RegExp(`^${escaped}$`).test(url);
+      }
+
+      async function loadProjectSettings(config) {
+        try {
+          const projectUrl = args.supabase_url.replace(/\/+$/, "");
+          const response = await fetch(`${projectUrl}/auth/v1/settings`, {
+            headers: { apikey: args.anon_key, Accept: "application/json" }
+          });
+          if (!response.ok) throw new Error("Supabase Auth settings could not be loaded.");
+          const settings = await response.json();
+          const normalizeUrl = (value) => String(value || "").replace(/\/+$/, "");
+          const redirectUrl = normalizeUrl(args.redirect_url);
+          const redirectEntries = Array.isArray(settings.uri_allow_list) ? settings.uri_allow_list : [];
+          const redirectAllowed = redirectUrl === normalizeUrl(settings.site_url)
+            || redirectEntries.some((entry) => (
+              typeof entry === "string" && redirectPatternMatches(redirectUrl, entry)
+            ));
+          projectSettings = {
+            googleEnabled: Boolean(settings.external && settings.external.google),
+            redirectAllowed,
+            unavailable: false
+          };
+        } catch {
+          projectSettings = {
+            googleEnabled: false,
+            redirectAllowed: null,
+            unavailable: true
+          };
+        }
+        if (clientConfig === config) render();
+      }
+
+      function reportSession(event, session) {
+        const user = session && session.user
+          ? { id: session.user.id, email: session.user.email || "" }
+          : null;
+        send({
+          status: user ? "authenticated" : "signed_out",
+          event,
+          user
+        });
+      }
+
+      function showAccount(user) {
+        if (recoveryPending) {
+          screen = "update_password";
+          render();
+          return;
+        }
+        screen = "account";
+        content.innerHTML = `
+          <h1>You’re signed in.</h1>
+          <p class="intro">Your account is ready. You can still browse without signing in.</p>
+          <section class="account">
+            <p><strong>Signed in as</strong><br><span id="account-email"></span></p>
+            <button type="button" class="secondary" id="sign-out">Sign out</button>
+          </section>`;
+        content.querySelector("#account-email").textContent = user && user.email ? user.email : "Email unavailable";
+        content.querySelector("#sign-out").addEventListener("click", async (event) => {
+          event.currentTarget.disabled = true;
+          setStatus("Signing out…");
+          const { error } = await client.auth.signOut();
+          if (error) {
+            event.currentTarget.disabled = false;
+            setStatus(error.message || "Sign-out failed. Please try again.", "error");
+          }
+        });
+        setHeight(300);
+      }
+
+      function showForm(title, description, fields, submitLabel, onSubmit, links) {
+        content.innerHTML = `
+          <h1>${title}</h1>
+          <p class="intro">${description}</p>
+          <form class="form" id="auth-form" novalidate>
+            ${fields}
+            <div class="actions">
+              <button type="submit" id="submit-auth">${submitLabel}</button>
+              ${screen === "sign_in" && projectSettings
+                ? projectSettings.googleEnabled && projectSettings.redirectAllowed
+                  ? `<button type="button" id="prepare-google" class="secondary">Continue with Google</button>`
+                  : `<button type="button" class="secondary provider-disabled" disabled aria-describedby="${[
+                    !projectSettings.googleEnabled ? "google-setup" : "",
+                    !projectSettings.redirectAllowed ? "redirect-setup" : ""
+                  ].filter(Boolean).join(" ")}">Google sign-in setup required</button>`
+                : ""}
+            </div>
+          </form>
+          ${projectSetupNotes()}
+          <div class="links">${links || ""}</div>`;
+        content.querySelector("#auth-form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const button = content.querySelector("#submit-auth");
+          button.disabled = true;
+          setStatus("Please wait…");
+          try {
+            await onSubmit(new FormData(event.currentTarget));
+          } catch (error) {
+            setStatus(error instanceof Error ? error.message : "The request failed. Please try again.", "error");
+          } finally {
+            if (button.isConnected) button.disabled = false;
+          }
+        });
+        const googleButton = content.querySelector("#prepare-google");
+        if (googleButton) {
+          googleButton.addEventListener("click", async (event) => {
+            event.currentTarget.disabled = true;
+            setStatus("Preparing secure Google sign-in…");
+            try {
+              const { data, error } = await client.auth.signInWithOAuth({
+                provider: "google",
+                options: { redirectTo: args.redirect_url, skipBrowserRedirect: true }
+              });
+              if (error) throw error;
+              if (!data || !data.url) throw new Error("Google sign-in did not return a redirect URL.");
+              oauthUrl = data.url;
+              event.currentTarget.textContent = "Google sign-in link ready";
+              setStatus("Use the secure sign-in link below to continue to Google.", "warm");
+              send({ status: "oauth_ready", oauth_url: oauthUrl });
+            } catch (error) {
+              event.currentTarget.disabled = false;
+              setStatus(error instanceof Error ? error.message : "Google sign-in is unavailable.", "error");
+            }
+          });
+        }
+        content.querySelectorAll("[data-screen]").forEach((link) => {
+          link.addEventListener("click", () => {
+            screen = link.getAttribute("data-screen");
+            oauthUrl = "";
+            setStatus("");
+            render();
+          });
+        });
+        setHeight(screen === "sign_up" ? 525 : 490);
+      }
+
+      function render() {
+        if (!client) {
+          if (moduleError) {
+            content.innerHTML = `<h1>Sign-in is unavailable.</h1><p class="intro">The secure account service couldn’t load. Check your connection and reload the page.</p>`;
+            setStatus("Account client failed to load. Guests can continue using the companion.", "error");
+          } else if (args.supabase_url && args.anon_key) {
+            content.innerHTML = `<h1>Connecting securely…</h1><p class="intro">Preparing your account options.</p>`;
+          } else {
+            content.innerHTML = `<h1>Account setup needed.</h1><p class="intro">Add your Supabase project URL and public anon/publishable key to enable sign-in.</p>`;
+          }
+          setHeight(300);
+          return;
+        }
+        if (screen === "account") {
+          client.auth.getUser().then(({ data, error }) => {
+            if (error || !data.user) {
+              screen = "sign_in";
+              render();
+              return;
+            }
+            showAccount(data.user);
+          }).catch(() => {
+            screen = "sign_in";
+            render();
+          });
+          return;
+        }
+        if (screen === "sign_in") {
+          showForm(
+            "Welcome back.",
+            "Sign in to your account, or carry on exploring as a guest.",
+            `<label for="email">Email address<input id="email" name="email" type="email" autocomplete="email" required></label>
+             <label for="password">Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>`,
+            "Sign in",
+            async (form) => {
+              const { data, error } = await client.auth.signInWithPassword({
+                email: String(form.get("email") || "").trim(),
+                password: String(form.get("password") || "")
+              });
+              if (error) throw error;
+              screen = "account";
+              setStatus("Signed in successfully.", "warm");
+              if (data.user) showAccount(data.user);
+            },
+            `<button type="button" class="text-button" data-screen="sign_up">Create an account</button>
+             <button type="button" class="text-button" data-screen="reset">Forgot password?</button>`
+          );
+          return;
+        }
+        if (screen === "sign_up") {
+          showForm(
+            "Create your account.",
+            "Use an email you can access. Open the confirmation link in this browser to finish setup.",
+            `<label for="email">Email address<input id="email" name="email" type="email" autocomplete="email" required></label>
+             <label for="password">Password<input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+             <label for="confirm-password">Confirm password<input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required></label>`,
+            "Create account",
+            async (form) => {
+              const password = String(form.get("password") || "");
+              if (password.length < 8) throw new Error("Choose a password with at least 8 characters.");
+              if (password !== String(form.get("confirm_password") || "")) throw new Error("Those passwords don’t match.");
+              const { data, error } = await client.auth.signUp({
+                email: String(form.get("email") || "").trim(),
+                password,
+                options: { emailRedirectTo: args.redirect_url }
+              });
+              if (error) throw error;
+              if (data.session && data.user) {
+                screen = "account";
+                showAccount(data.user);
+              } else {
+                setStatus("Check your inbox, then open the confirmation link in this browser to finish setup.", "warm");
+              }
+            },
+            `<button type="button" class="text-button" data-screen="sign_in">Back to sign in</button>`
+          );
+          return;
+        }
+        if (screen === "reset") {
+          showForm(
+            "Reset your password.",
+            "We’ll email you a secure link. Open it in this browser to choose a new password.",
+            `<label for="email">Email address<input id="email" name="email" type="email" autocomplete="email" required></label>`,
+            "Send reset link",
+            async (form) => {
+              const { error } = await client.auth.resetPasswordForEmail(
+                String(form.get("email") || "").trim(),
+                { redirectTo: args.redirect_url }
+              );
+              if (error) throw error;
+              setStatus("If an account exists for that email, a password reset link is on its way.", "warm");
+            },
+            `<button type="button" class="text-button" data-screen="sign_in">Back to sign in</button>`
+          );
+          return;
+        }
+        if (screen === "update_password") {
+          showForm(
+            "Choose a new password.",
+            "Set a new password for your account, then continue to the companion.",
+            `<label for="password">New password<input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+             <label for="confirm-password">Confirm new password<input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required></label>`,
+            "Update password",
+            async (form) => {
+              const password = String(form.get("password") || "");
+              if (password.length < 8) throw new Error("Choose a password with at least 8 characters.");
+              if (password !== String(form.get("confirm_password") || "")) throw new Error("Those passwords don’t match.");
+              const { data, error } = await client.auth.updateUser({ password });
+              if (error) throw error;
+              recoveryPending = false;
+              screen = "account";
+              setStatus("Your password has been updated.", "warm");
+              if (data.user) showAccount(data.user);
+            },
+            `<button type="button" class="text-button" data-screen="sign_in">Back to sign in</button>`
+          );
+        }
+      }
+
+      function initialize(argsToUse) {
+        args = argsToUse || {};
+        if (!moduleLoaded || !args.supabase_url || !args.anon_key) {
+          render();
+          return;
+        }
+        const config = args.supabase_url + "|" + args.anon_key;
+        if (client && config === clientConfig) return;
+        clientConfig = config;
+        projectSettings = null;
+        client = createSupabaseClient(args.supabase_url, args.anon_key, {
+          auth: {
+            autoRefreshToken: true,
+            persistSession: true,
+            detectSessionInUrl: true,
+            flowType: "pkce"
+          }
+        });
+        client.auth.onAuthStateChange((event, session) => {
+          if (event === "PASSWORD_RECOVERY") {
+            recoveryPending = true;
+            screen = "update_password";
+          } else if (event === "SIGNED_OUT") {
+            recoveryPending = false;
+            screen = "sign_in";
+            oauthUrl = "";
+          } else if (session && session.user) {
+            screen = recoveryPending ? "update_password" : "account";
+          }
+          reportSession(event, session);
+          render();
+        });
+        client.auth.getSession().then(({ data, error }) => {
+          if (error) {
+            send({ status: "error", message: "Couldn’t check your account session. Please reload and try again." });
+            setStatus("Couldn’t check your account session. Please reload and try again.", "error");
+            return;
+          }
+          if (data.session && data.session.user) {
+            screen = recoveryPending ? "update_password" : "account";
+            reportSession("INITIAL_SESSION", data.session);
+          } else {
+            screen = "sign_in";
+            reportSession("INITIAL_SESSION", null);
+          }
+          render();
+        }).catch(() => {
+          send({ status: "error", message: "Couldn’t check your account session. Please reload and try again." });
+          setStatus("Couldn’t check your account session. Please reload and try again.", "error");
+        });
+        loadProjectSettings(config);
+        render();
+      }
+
+      window.addEventListener("message", (event) => {
+        if (event.data && event.data.type === "streamlit:render") {
+          initialize(event.data.args);
+        }
+      });
+
+      import("https://esm.sh/@supabase/supabase-js@2.49.1")
+        .then((module) => {
+          createSupabaseClient = module.createClient;
+          moduleLoaded = true;
+          if (args.supabase_url) initialize(args);
+        })
+        .catch(() => {
+          moduleError = "Supabase JavaScript client could not be loaded.";
+          render();
+        });
+
+      parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:componentReady",
+        apiVersion: 1
+      }, "*");
+      setHeight(300);
+    </script>
+  </body>
+</html>

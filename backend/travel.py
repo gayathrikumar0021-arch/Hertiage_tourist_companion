@@ -1,4 +1,25 @@
 import requests, math
+from math import isfinite
+
+
+def get_transit_status(delay_minutes: float | None = None) -> dict[str, float | str | None]:
+    """Normalize a delay supplied by a configured transit provider or the user."""
+    if delay_minutes is None:
+        return {
+            "delay_minutes": None,
+            "source": "unavailable",
+            "status": "No transit delay feed is configured."
+        }
+    delay = float(delay_minutes)
+    if not isfinite(delay):
+        raise ValueError("Transit delay must be a finite number.")
+    delay = max(0.0, delay)
+    return {
+        "delay_minutes": delay,
+        "source": "reported",
+        "status": f"Reported delay: {delay:g} minutes."
+    }
+
 
 def fetch(url, params):
     r=requests.get(url,params=params,timeout=35); r.raise_for_status(); return r.json()

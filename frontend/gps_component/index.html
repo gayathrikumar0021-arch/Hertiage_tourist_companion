@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Share your location · Heritage Companion</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #1c2c27;
+        background: #fffefa;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 8px; }
+      main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        max-width: 600px;
+        min-height: 74px;
+        margin: 0 auto;
+        padding: 13px 15px;
+        border: 1px solid #d7ddd5;
+        border-radius: 16px;
+        background: #fffefa;
+      }
+      p { margin: 0; color: #46564f; font-size: 13px; line-height: 1.45; }
+      button {
+        min-height: 48px;
+        flex: 0 0 auto;
+        padding: 10px 15px;
+        border: 1px solid #245640;
+        border-radius: 12px;
+        background: #245640;
+        color: white;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:focus-visible { outline: 3px solid #b36a4e; outline-offset: 3px; }
+      button:disabled { opacity: 0.7; cursor: wait; }
+      #status { margin-top: 6px; color: #245640; font-size: 12px; }
+      @media (max-width: 420px) {
+        main { align-items: stretch; flex-direction: column; }
+        button { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <p><strong>Use your current location</strong><br>Only shared after you choose. Your browser may ask permission.</p>
+        <div id="status" role="status" aria-live="polite"></div>
+      </div>
+      <button id="locate" type="button">Use my location</button>
+    </main>
+    <script>
+      const send = (value) => parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:setComponentValue",
+        value,
+        dataType: "json"
+      }, "*");
+      const button = document.getElementById("locate");
+      const status = document.getElementById("status");
+      button.addEventListener("click", () => {
+        if (!window.isSecureContext) {
+          status.textContent = "Browser location needs a secure HTTPS connection. Enter coordinates instead.";
+          return;
+        }
+        if (!navigator.geolocation) {
+          status.textContent = "Location isn’t available in this browser. Enter coordinates instead.";
+          return;
+        }
+        button.disabled = true;
+        status.textContent = "Waiting for location permission…";
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            send({
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+              accuracy: position.coords.accuracy,
+              timestamp: position.timestamp
+            });
+            status.textContent = "Location received for this session.";
+            button.disabled = false;
+          },
+          (error) => {
+            const message = error.code === 1
+              ? "Permission was not granted. You can enter coordinates instead."
+              : "Couldn’t get a location fix. You can enter coordinates instead.";
+            status.textContent = message;
+            button.disabled = false;
+          },
+          { enableHighAccuracy: true, maximumAge: 60000, timeout: 15000 }
+        );
+      });
+      parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:componentReady",
+        apiVersion: 1
+      }, "*");
+      parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:setFrameHeight",
+        height: 165
+      }, "*");
+    </script>
+  </body>
+</html>

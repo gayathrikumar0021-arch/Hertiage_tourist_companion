@@ -71,7 +71,10 @@ def get_weather(city):
             "humidity": None,
             "feels_like": None,
             "wind": None,
-            "updated": "Offline estimate"
+            "precipitation": None,
+            "weather_code": None,
+            "updated": "Offline estimate",
+            "source": "fallback"
         }
 
     try:
@@ -80,7 +83,10 @@ def get_weather(city):
             params={
                 "latitude": place["latitude"],
                 "longitude": place["longitude"],
-                "current": "temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m",
+                "current": (
+                    "temperature_2m,relative_humidity_2m,apparent_temperature,"
+                    "wind_speed_10m,precipitation,weather_code"
+                ),
                 "timezone": "auto"
             },
             headers={"User-Agent": "HeritageCompanion/2.1"},
@@ -95,6 +101,8 @@ def get_weather(city):
             "humidity": current["relative_humidity_2m"],
             "feels_like": current["apparent_temperature"],
             "wind": current["wind_speed_10m"],
+            "precipitation": current.get("precipitation"),
+            "weather_code": current.get("weather_code"),
             "updated": current["time"],
             "source": "live"
         }
@@ -107,7 +115,21 @@ def get_weather(city):
                 "humidity": None,
                 "feels_like": None,
                 "wind": None,
+                "precipitation": None,
+                "weather_code": None,
                 "updated": "Offline estimate",
-                "source": "fallback"
+                "source": "fallback",
+                "error": "Live weather is unavailable; using offline location data."
             }
-        raise RuntimeError(f"Live weather is unavailable for {place['city']}: {exc}") from exc
+        return {
+            **place,
+            "temperature": None,
+            "humidity": None,
+            "feels_like": None,
+            "wind": None,
+            "precipitation": None,
+            "weather_code": None,
+            "updated": "Live weather unavailable",
+            "source": "unavailable",
+            "error": f"Live weather is unavailable for {place['city']}: {exc}"
+        }

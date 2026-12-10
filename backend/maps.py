@@ -69,11 +69,16 @@ def _fallback_places(city):
     return CURATED_HERITAGE.get(key, [])
 
 
-def _distance_km(lat1, lon1, lat2, lon2):
+def _distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     from math import asin, cos, radians, sin, sqrt
     lat1, lon1, lat2, lon2 = map(radians, [lat1, lon1, lat2, lon2])
     hav = sin((lat2 - lat1) / 2) ** 2 + cos(lat1) * cos(lat2) * sin((lon2 - lon1) / 2) ** 2
     return 6371 * 2 * asin(sqrt(hav))
+
+
+def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Return the great-circle distance used by mapped-place discovery."""
+    return _distance_km(lat1, lon1, lat2, lon2)
 
 
 def get_nearby_places(city, radius_km=20):
@@ -118,7 +123,7 @@ def get_nearby_places(city, radius_km=20):
         )
         response.raise_for_status()
         bindings = response.json()["results"]["bindings"]
-    except requests.RequestException as exc:
+    except (requests.RequestException, KeyError, TypeError, ValueError) as exc:
         if not curated_places:
             raise RuntimeError(
                 "Nearby heritage search is temporarily unavailable. Please try again."

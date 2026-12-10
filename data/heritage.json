@@ -1,1 +1,274 @@
-[{"text":"Taj Mahal, Agra, is a Mughal mausoleum commissioned by Shah Jahan in memory of Mumtaz Mahal.","source":"https://whc.unesco.org/en/list/252/"},{"text":"The Great Living Chola Temples include the Brihadisvara Temple at Thanjavur, built under Rajaraja I.","source":"https://whc.unesco.org/en/list/250/"},{"text":"The Group of Monuments at Mahabalipuram includes the Shore Temple and monuments associated with the Pallava dynasty.","source":"https://whc.unesco.org/en/list/249/"},{"text":"Hampi contains remains of the Vijayanagara capital in Karnataka.","source":"https://whc.unesco.org/en/list/241/"}]
+[
+  {
+    "id": "kapaleeshwarar-temple",
+    "name": "Kapaleeshwarar Temple",
+    "city": "Chennai",
+    "lat": 13.0336,
+    "lon": 80.2699,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 60,
+    "crowd_peak_hours": [],
+    "tags": ["temple", "Dravidian architecture", "Mylapore", "outdoor"],
+    "historical_facts": [
+      {"claim": "An iconic Dravidian temple in Mylapore.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "fort-st-george",
+    "name": "Fort St. George",
+    "city": "Chennai",
+    "lat": 13.0796,
+    "lon": 80.2878,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 90,
+    "crowd_peak_hours": [],
+    "tags": ["fort", "history", "museum", "outdoor"],
+    "historical_facts": [
+      {"claim": "A historic British fort and home to the Government Museum.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "san-thome-basilica",
+    "name": "San Thome Basilica",
+    "city": "Chennai",
+    "lat": 13.0337,
+    "lon": 80.2791,
+    "is_indoor": true,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 45,
+    "crowd_peak_hours": [],
+    "tags": ["basilica", "church", "architecture", "indoor"],
+    "historical_facts": [
+      {"claim": "A major basilica associated with Saint Thomas.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "government-museum-chennai",
+    "name": "Government Museum Chennai",
+    "city": "Chennai",
+    "lat": 13.0711,
+    "lon": 80.2565,
+    "is_indoor": true,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 120,
+    "crowd_peak_hours": [],
+    "tags": ["museum", "archaeology", "art", "indoor"],
+    "historical_facts": [
+      {"claim": "A large museum with archaeological and art collections.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "meenakshi-amman-temple",
+    "name": "Meenakshi Amman Temple",
+    "city": "Madurai",
+    "lat": 9.9195,
+    "lon": 78.1193,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 90,
+    "crowd_peak_hours": [],
+    "tags": ["temple", "sculpture", "gopurams", "outdoor"],
+    "historical_facts": [
+      {"claim": "A historic temple complex renowned for sculpture and gopurams.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "thirumalai-nayakkar-palace",
+    "name": "Thirumalai Nayakkar Palace",
+    "city": "Madurai",
+    "lat": 9.9179,
+    "lon": 78.1248,
+    "is_indoor": true,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 75,
+    "crowd_peak_hours": [],
+    "tags": ["palace", "architecture", "museum", "indoor"],
+    "historical_facts": [
+      {"claim": "A 17th-century palace with Indo-Saracenic architecture.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "gandhi-memorial-museum",
+    "name": "Gandhi Memorial Museum",
+    "city": "Madurai",
+    "lat": 9.9303,
+    "lon": 78.1357,
+    "is_indoor": true,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 90,
+    "crowd_peak_hours": [],
+    "tags": ["museum", "Gandhi", "history", "indoor"],
+    "historical_facts": [
+      {"claim": "A museum documenting Gandhi's life and Indian history.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "brihadeeswarar-temple",
+    "name": "Brihadeeswarar Temple",
+    "city": "Thanjavur",
+    "lat": 10.7828,
+    "lon": 79.1318,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 90,
+    "crowd_peak_hours": [],
+    "tags": ["temple", "Chola", "UNESCO", "architecture", "outdoor"],
+    "historical_facts": [
+      {"claim": "The Great Living Chola Temples include Brihadisvara Temple at Thanjavur, built under Rajaraja I.", "source": "UNESCO World Heritage Centre: https://whc.unesco.org/en/list/250/"},
+      {"claim": "The temple was completed in 1010 CE.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "thanjavur-palace",
+    "name": "Thanjavur Palace",
+    "city": "Thanjavur",
+    "lat": 10.7831,
+    "lon": 79.1370,
+    "is_indoor": true,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 90,
+    "crowd_peak_hours": [],
+    "tags": ["palace", "Maratha", "history", "indoor"],
+    "historical_facts": [
+      {"claim": "A royal complex associated with the Maratha rulers of Thanjavur.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "saraswathi-mahal-library",
+    "name": "Saraswathi Mahal Library",
+    "city": "Thanjavur",
+    "lat": 10.7832,
+    "lon": 79.1391,
+    "is_indoor": true,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 60,
+    "crowd_peak_hours": [],
+    "tags": ["library", "manuscripts", "history", "indoor"],
+    "historical_facts": [
+      {"claim": "A historic manuscript library in the Thanjavur palace complex.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "virupaksha-temple",
+    "name": "Virupaksha Temple",
+    "city": "Hampi",
+    "lat": 15.3350,
+    "lon": 76.4590,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 60,
+    "crowd_peak_hours": [],
+    "tags": ["temple", "Hampi", "Vijayanagara", "outdoor"],
+    "historical_facts": [
+      {"claim": "An active temple at the heart of Hampi.", "source": "Curated Heritage Companion catalog"},
+      {"claim": "Hampi contains remains of the Vijayanagara capital in Karnataka.", "source": "UNESCO World Heritage Centre: https://whc.unesco.org/en/list/241/"}
+    ]
+  },
+  {
+    "id": "vijaya-vittala-temple",
+    "name": "Vijaya Vittala Temple",
+    "city": "Hampi",
+    "lat": 15.3431,
+    "lon": 76.4741,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 90,
+    "crowd_peak_hours": [],
+    "tags": ["temple", "Hampi", "stone chariot", "outdoor"],
+    "historical_facts": [
+      {"claim": "A temple in Hampi famous for its stone chariot.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "taj-mahal",
+    "name": "Taj Mahal",
+    "city": "Agra",
+    "lat": 27.1751,
+    "lon": 78.0421,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 120,
+    "crowd_peak_hours": [],
+    "tags": ["mausoleum", "Mughal", "UNESCO", "architecture", "outdoor"],
+    "historical_facts": [
+      {"claim": "The Taj Mahal is a Mughal mausoleum commissioned by Shah Jahan in memory of Mumtaz Mahal.", "source": "UNESCO World Heritage Centre: https://whc.unesco.org/en/list/252/"}
+    ]
+  },
+  {
+    "id": "agra-fort",
+    "name": "Agra Fort",
+    "city": "Agra",
+    "lat": 27.1795,
+    "lon": 78.0211,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 120,
+    "crowd_peak_hours": [],
+    "tags": ["fort", "Mughal", "UNESCO", "architecture", "outdoor"],
+    "historical_facts": [
+      {"claim": "A Mughal fortress and UNESCO World Heritage Site.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "shore-temple",
+    "name": "Shore Temple",
+    "city": "Mahabalipuram",
+    "lat": 12.6164,
+    "lon": 80.1989,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 75,
+    "crowd_peak_hours": [],
+    "tags": ["temple", "Pallava", "UNESCO", "coastal", "outdoor"],
+    "historical_facts": [
+      {"claim": "The Group of Monuments at Mahabalipuram includes the Shore Temple and monuments associated with the Pallava dynasty.", "source": "UNESCO World Heritage Centre: https://whc.unesco.org/en/list/249/"}
+    ]
+  },
+  {
+    "id": "pancha-rathas",
+    "name": "Pancha Rathas",
+    "city": "Mahabalipuram",
+    "lat": 12.6167,
+    "lon": 80.1922,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 60,
+    "crowd_peak_hours": [],
+    "tags": ["monument", "Pallava", "architecture", "outdoor"],
+    "historical_facts": [
+      {"claim": "Five monolithic Pallava-era temple structures.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "arjunas-penance",
+    "name": "Arjuna's Penance",
+    "city": "Mahabalipuram",
+    "lat": 12.6178,
+    "lon": 80.1939,
+    "is_indoor": false,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 45,
+    "crowd_peak_hours": [],
+    "tags": ["rock relief", "Pallava", "sculpture", "outdoor"],
+    "historical_facts": [
+      {"claim": "A large open-air rock relief from the Pallava period.", "source": "Curated Heritage Companion catalog"}
+    ]
+  },
+  {
+    "id": "gass-forest-museum",
+    "name": "Gass Forest Museum",
+    "city": "Coimbatore",
+    "lat": 11.0089,
+    "lon": 76.9310,
+    "is_indoor": true,
+    "opening_hours": "Unknown; verify locally",
+    "visit_mins": 60,
+    "crowd_peak_hours": [],
+    "tags": ["museum", "forestry", "indoor"],
+    "historical_facts": [
+      {"claim": "A historic museum displaying forestry specimens and models.", "source": "Curated Heritage Companion catalog"}
+    ]
+  }
+]

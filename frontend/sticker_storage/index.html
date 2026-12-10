@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sticker collection storage</title>
+    <style>
+      html, body { margin: 0; padding: 0; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <script>
+      const STORAGE_KEY = "heritage_companion_stickers_v1";
+      let initialized = false;
+      let lastWriteRequest = "";
+
+      function send(value) {
+        parent.postMessage({
+          isStreamlitMessage: true,
+          type: "streamlit:setComponentValue",
+          value,
+          dataType: "json"
+        }, "*");
+      }
+
+      function loadCollection(args) {
+        try {
+          const serialized = localStorage.getItem(STORAGE_KEY) || "[]";
+          if (serialized.length > 1_000_000) {
+            throw new Error("Stored collection is too large to read.");
+          }
+          const records = JSON.parse(serialized);
+          if (!Array.isArray(records)) {
+            throw new Error("Stored collection has an invalid format.");
+          }
+          initialized = true;
+          lastWriteRequest = args.write_request_id || "";
+          send({ status: "loaded", records: records.slice(0, 1000) });
+        } catch (error) {
+          initialized = true;
+          lastWriteRequest = args.write_request_id || "";
+          send({
+            status: "error",
+            message: error instanceof Error ? error.message : "Could not read the local sticker collection."
+          });
+        }
+      }
+
+      function saveCollection(args) {
+        const requestId = args.write_request_id || "";
+        if (!requestId || requestId === lastWriteRequest) return;
+        try {
+          const records = Array.isArray(args.records) ? args.records.slice(0, 1000) : [];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+          lastWriteRequest = requestId;
+          send({ status: "saved", records });
+        } catch (error) {
+          lastWriteRequest = requestId;
+          send({
+            status: "error",
+            message: error instanceof Error ? error.message : "Could not save stickers in this browser."
+          });
+        }
+      }
+
+      window.addEventListener("message", (event) => {
+        if (!event.data || event.data.type !== "streamlit:render") return;
+        if (!initialized) {
+          loadCollection(event.data.args || {});
+          return;
+        }
+        saveCollection(event.data.args || {});
+      });
+
+      parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:componentReady",
+        apiVersion: 1
+      }, "*");
+      parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:setFrameHeight",
+        height: 0
+      }, "*");
+    </script>
+  </body>
+</html>
